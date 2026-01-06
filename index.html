@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart Expense Tracker</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-gradient-to-br from-[#0b0f14] via-[#0f172a] to-[#042f2e] min-h-screen text-slate-100">
+
+<!-- NAVBAR -->
+<nav class="flex justify-between items-center p-4 bg-[#020617]/80 backdrop-blur">
+  <h1 class="text-xl font-bold text-teal-400">💸 Smart Expense Tracker</h1>
+  <button id="logoutBtn"
+    class="bg-rose-500 hover:bg-rose-400 px-4 py-2 rounded hidden">
+    Logout
+  </button>
+</nav>
+
+<!-- AUTH -->
+<section id="authSection" class="max-w-md mx-auto mt-16 bg-[#020617]/70 backdrop-blur-xl p-6 rounded-xl">
+  <h2 class="text-xl font-semibold mb-4 text-center text-teal-300">
+    Login / Register
+  </h2>
+
+  <input id="email" type="email" placeholder="Email"
+    class="w-full p-2 mb-3 rounded bg-[#020617] text-slate-100 border border-slate-700 focus:border-teal-400 outline-none">
+
+  <input id="password" type="password" placeholder="Password"
+    class="w-full p-2 mb-4 rounded bg-[#020617] text-slate-100 border border-slate-700 focus:border-teal-400 outline-none">
+
+  <button id="loginBtn"
+    class="w-full bg-teal-500 hover:bg-teal-400 py-2 rounded mb-2">
+    Login
+  </button>
+
+  <button id="registerBtn"
+    class="w-full bg-violet-500 hover:bg-violet-400 py-2 rounded">
+    Register
+  </button>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="hidden max-w-5xl mx-auto mt-10">
+
+  <!-- SUMMARY -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+    <div class="bg-[#020617]/70 backdrop-blur-xl p-4 rounded text-center">
+      <p>Total Spent</p>
+      <h2 id="totalSpent" class="text-2xl font-bold text-teal-400">₹0</h2>
+    </div>
+
+    <div class="bg-[#020617]/70 backdrop-blur-xl p-4 rounded text-center">
+      <p>Top Category</p>
+      <h2 id="topCategory" class="text-2xl font-bold text-violet-400">-</h2>
+    </div>
+
+    <div class="bg-[#020617]/70 backdrop-blur-xl p-4 rounded text-center">
+      <p>Expenses Count</p>
+      <h2 id="expenseCount" class="text-2xl font-bold">0</h2>
+    </div>
+  </div>
+
+  <!-- MONTH FILTER -->
+  <div class="flex justify-end mb-4">
+    <select id="monthFilter"
+      class="bg-[#020617] p-2 rounded text-slate-100 border border-slate-700">
+      <option value="all">All Months</option>
+      <option value="0">January</option>
+      <option value="1">February</option>
+      <option value="2">March</option>
+      <option value="3">April</option>
+      <option value="4">May</option>
+      <option value="5">June</option>
+      <option value="6">July</option>
+      <option value="7">August</option>
+      <option value="8">September</option>
+      <option value="9">October</option>
+      <option value="10">November</option>
+      <option value="11">December</option>
+    </select>
+  </div>
+
+  <!-- ADD EXPENSE -->
+  <div class="bg-[#020617]/70 backdrop-blur-xl p-6 rounded mb-6">
+    <h2 class="text-lg font-semibold mb-4 text-teal-300">Add Expense</h2>
+
+    <form id="expenseForm" class="grid grid-cols-1 md:grid-cols-4 gap-3">
+      <input id="amount" type="number" placeholder="Amount ₹"
+        class="p-2 rounded bg-[#020617] text-slate-100 border border-slate-700" required>
+
+      <select id="category"
+        class="p-2 rounded bg-[#020617] text-slate-100 border border-slate-700" required>
+        <option value="">Category</option>
+        <option>Food</option>
+        <option>Transport</option>
+        <option>Shopping</option>
+        <option>Bills</option>
+        <option>Other</option>
+      </select>
+
+      <input id="date" type="date"
+        class="p-2 rounded bg-[#020617] text-slate-100 border border-slate-700" required>
+
+      <input id="note" placeholder="Note"
+        class="p-2 rounded bg-[#020617] text-slate-100 border border-slate-700">
+
+      <button class="md:col-span-4 bg-teal-500 hover:bg-teal-400 py-2 rounded">
+        Add Expense
+      </button>
+    </form>
+  </div>
+
+  <!-- EXPENSE LIST -->
+  <div class="bg-[#020617]/70 backdrop-blur-xl p-6 rounded mb-6">
+    <h2 class="text-lg font-semibold mb-4 text-teal-300">Your Expenses</h2>
+    <div id="expenseList" class="space-y-3"></div>
+  </div>
+
+  <!-- CHARTS -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+    <div class="bg-[#020617]/70 backdrop-blur-xl p-4 rounded-xl">
+      <h3 class="text-center mb-3 font-semibold">Category-wise Spending</h3>
+      <canvas id="pieChart"></canvas>
+    </div>
+
+    <div class="bg-[#020617]/70 backdrop-blur-xl p-4 rounded-xl">
+      <h3 class="text-center mb-3 font-semibold">Spending Comparison</h3>
+      <canvas id="barChart"></canvas>
+    </div>
+  </div>
+
+</section>
+
+<script type="module" src="js/firebase.js"></script>
+<script type="module" src="js/auth.js"></script>
+<script type="module" src="js/expenses.js"></script>
+
+</body>
+</html>
